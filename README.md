@@ -2,6 +2,41 @@
 
 用于中文博士学位论文的 Codex Skill。根据使用者提供的开题报告、论文草稿、研究结果和学校要求开展工作。
 
+## 安装与更新
+
+需要 Git、Python 3.9 或更高版本及仓库读取权限。在 macOS 或 Linux 终端执行以下命令。已安装时用 `git pull --ff-only` 更新现有目录，保留本地改动。
+
+```sh
+skills="${CODEX_HOME:-$HOME/.codex}/skills"
+mkdir -p "$skills"
+git clone https://github.com/SergioTermann/phd-thesis-writing.git "$skills/phd-thesis-writing"
+cd "$skills/phd-thesis-writing"
+python3 -m venv .venv
+. .venv/bin/activate
+python3 -m pip install -r requirements.txt
+python3 -m unittest discover -s tests -v
+```
+
+在新会话中输入 `$phd-thesis-writing` 并说明任务。脚本可用技能目录下的 `.venv/bin/python` 运行。更新依赖后重跑测试。卸载时将技能目录移出 skills 文件夹，保留用户项目。
+
+## 全文扫描、模拟盲审和引用核验
+
+```text
+使用 $phd-thesis-writing，为本次论文建立版本记录，先扫描 Word 大纲、编号引文和图表题注。
+从五个视角模拟盲审，列出主要问题、原文位置和关闭条件。逐条核实核心文献是否支持原句。
+复审时只在有新证据的情况下关闭问题，告诉我尚未核查的范围。
+```
+
+也可以单独运行本地检查。
+
+```sh
+python3 scripts/audit_thesis.py "/项目/论文.docx" --workspace "/项目/thesis-workspace"
+```
+
+输出含论文原文，请留在本地。脚本初筛主体段落中的编号和结构，语义审查、查阅原文、核对符号和更新进度表由助手按指南完成。扫描不覆盖表格内部或全部自动域。
+
+[版本与进度](references/workspace.md) · [五个盲审视角](references/review.md) · [文献核验](references/citations.md) · [分章写作](references/writing.md) · [版本记录](CHANGELOG.md)
+
 ## Word 批量刷格式
 
 提供可编辑的 DOCX 原稿。可以使用内置北航样例、其他学校的 Word 模板，或指定论文中排版正确的段落作为格式来源。
@@ -54,6 +89,10 @@
 | 核对格式 | 依照提供的学校模板检查目录、图表、公式和参考文献。 |
 
 查看[写作流程](SKILL.md)、[工程验证章节指南](references/validation.md)和[北航模板说明](references/beihang.md)。学校、研究方向和章节顺序均可按任务调整。
+
+## 虚构案例
+
+[图书馆预约研究成稿](examples/demo/成稿与成果.md) → [逐章诊断](examples/demo/00_发表缺口诊断.md) → [完整任务索引和回填提示词](examples/demo/01_执行顺序与索引.md)。案例演示为什么同一证据缺口可能只需修订已有稿件，以及在什么条件下值得另写一篇。
 
 ## 四组完整提示词
 
