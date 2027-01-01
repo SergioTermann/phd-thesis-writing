@@ -2,9 +2,19 @@
 
 用于中文博士学位论文的 Codex Skill。根据使用者提供的开题报告、论文草稿、研究结果和学校要求开展工作。
 
-## 安装与更新
+## 一句话安装
 
-需要 Git、Python 3.9 或更高版本及仓库读取权限。在 macOS 或 Linux 终端执行以下命令。已安装时用 `git pull --ff-only` 更新现有目录，保留本地改动。
+复制下面这句话，发给 Codex 即可。
+
+```text
+用 $skill-installer 从 https://github.com/SergioTermann/phd-thesis-writing 安装根目录的技能（--path . --name phd-thesis-writing），在技能目录创建 .venv，安装 requirements.txt 并运行全部测试。
+```
+
+安装成功后，下一条消息就可以输入 `$phd-thesis-writing 帮我检查论文结构`。如果已安装，先确认本地改动再更新。安装器下载的副本不包含 Git 历史。
+
+## 手动安装与更新（可选）
+
+需要 Git、Python 3.9 或更高版本及仓库读取权限。在 macOS 或 Linux 终端执行以下命令。通过 Git 克隆安装后可用 `git pull --ff-only` 更新现有目录，保留本地改动。
 
 ```sh
 skills="${CODEX_HOME:-$HOME/.codex}/skills"
